@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take a Ride</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            display: grid;
+            place-items: center;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #46372a;
+            background: linear-gradient(135deg, #f7efdf, #ead9bd 55%, #f3e7d3);
+        }
+
+        .background-message {
+            position: fixed;
+            z-index: 0;
+            top: 12%;
+            left: 0;
+            width: max-content;
+            color: rgba(83, 56, 32, 0.24);
+            font-size: clamp(1.1rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            white-space: nowrap;
+            pointer-events: none;
+            animation: drift-left 22s linear infinite;
+        }
+
+        @keyframes drift-left {
+            from { transform: translateX(100vw); }
+            to { transform: translateX(-100%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .background-message { animation: none; left: 1rem; }
+        }
+
+        .ride-card {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 560px);
+            padding: 52px;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 26px;
+            background: rgba(255, 252, 246, 0.96);
+            box-shadow: 0 24px 70px rgba(93, 64, 35, 0.2);
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #9a6739;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            color: #46372a;
+            font-size: clamp(1.8rem, 5vw, 2.25rem);
+            letter-spacing: -0.04em;
+        }
+
+        .intro {
+            margin: 10px 0 30px;
+            color: #806e5a;
+            line-height: 1.6;
+        }
+
+        .field { margin-bottom: 24px; }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #594735;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            min-height: 58px;
+            padding: 16px 18px;
+            border: 1px solid #d9c5a8;
+            border-radius: 13px;
+            outline: none;
+            background: #fbf7f0;
+            color: #46372a;
+            font: inherit;
+            transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+        }
+
+        input::placeholder { color: #a18d75; }
+
+        input:focus {
+            border-color: #a87543;
+            background: #fffdf9;
+            box-shadow: 0 0 0 4px rgba(168, 117, 67, 0.16);
+        }
+
+        button {
+            width: 100%;
+            min-height: 58px;
+            margin-top: 4px;
+            padding: 16px 18px;
+            border: 0;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #9a6739, #754a2c);
+            box-shadow: 0 9px 20px rgba(117, 74, 44, 0.24);
+            color: white;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 13px 24px rgba(117, 74, 44, 0.3);
+        }
+
+        button:focus-visible { outline: 3px solid #d6b78f; outline-offset: 3px; }
+
+        @media (max-width: 480px) {
+            .ride-card { padding: 36px 26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-message" aria-hidden="true">GOOD JOURNEYS BEGIN WITH A SINGLE RIDE · GOOD JOURNEYS BEGIN WITH A SINGLE RIDE ·</div>
+    <main class="ride-card">
+        <p class="eyebrow">Your next journey</p>
+        <h1>Welcome, user!</h1>
+        <p class="intro">Enter your details below and get ready to take a ride.</p>
+        <form method="get" action="http://localhost:8080/c2">
+            <div class="field">
+                <label for="user">Username</label>
+                <input id="user" type="text" name="user" placeholder="Enter your username" autocomplete="username" required>
+            </div>
+            <div class="field">
+                <label for="pass">Password</label>
+                <input id="pass" type="password" name="pass" placeholder="Enter your password" autocomplete="current-password" required>
+            </div>
+            <button type="submit">Take a Ride <span aria-hidden="true">→</span></button>
+        </form>
+    </main>
+</body>
+</html>
+

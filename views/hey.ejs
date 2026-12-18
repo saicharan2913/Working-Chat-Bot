@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4ead9">
+    <title>Basic Model Chat</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="chat-page">
+    <main class="chat-shell">
+        <header class="chat-header">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">&#10022;</div>
+                <div>
+                    <p class="brand-name">RefBot</p>
+                    <p class="brand-caption">A simple AI chat experience</p>
+                </div>
+            </div>
+            <div class="status-pill"><span class="status-dot" aria-hidden="true"></span>Ready to test</div>
+        </header>
+
+        <div class="chat-grid">
+            <section class="panel chat-main" aria-labelledby="page-title">
+                <p class="eyebrow">Try the basic model</p>
+                <h1 class="chat-title" id="page-title">What would you like to explore?</h1>
+                <p class="chat-intro">Ask a question, try a small task, or use one of the examples to see how the model responds.</p>
+
+                <form class="prompt-form" action="/c2" method="POST">
+                    <label class="visually-hidden" for="prompt">Your message</label>
+                    <input class="prompt-input" id="prompt" type="text" name="prompt" placeholder="Ask anything..." autocomplete="off" required>
+                    <button class="send-button" type="submit">Ask model <span aria-hidden="true">&#8594;</span></button>
+                </form>
+
+                <% if (answer) { %>
+                    <section class="response-card" aria-labelledby="response-title" aria-live="polite">
+                        <div class="response-heading">
+                            <div class="response-icon" aria-hidden="true">&#10022;</div>
+                            <div>
+                                <h2 id="response-title">Model response</h2>
+                                <p class="response-label">Generated just for your prompt</p>
+                            </div>
+                        </div>
+                        <div class="response-body"><p><%= answer %></p></div>
+                    </section>
+                <% } else { %>
+                    <p class="response-empty">Your answer will appear here in a clear, easy-to-read response card.</p>
+                <% } %>
+            </section>
+
+            <aside class="sidebar" aria-label="About and model examples">
+                <section class="panel info-card">
+                    <p class="eyebrow">About this model</p>
+                    <h2>Your AI assistant</h2>
+                    <span class="model-label">Alpha Flash</span>
+                    <p>Try it for quick explanations, writing help, brainstorming, and everyday questions.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-check" aria-hidden="true">&#10003;</span><span>Test the model with your own questions.</span></li>
+                        <li><span class="feature-check" aria-hidden="true">&#10003;</span><span>Ask for summaries, ideas, or step-by-step help.</span></li>
+                        <li><span class="feature-check" aria-hidden="true">&#10003;</span><span>Keep prompts focused for useful answers.</span></li>
+                    </ul>
+                </section>
+
+                <section class="panel info-card">
+                    <p class="eyebrow">Need an idea?</p>
+                    <h2>Try a sample prompt</h2>
+                    <p>Choose an example to put it in the search bar.</p>
+                    <div class="suggestion-list">
+                        <button class="suggestion" type="button" data-prompt="Explain photosynthesis in simple terms.">Explain a concept simply</button>
+                        <button class="suggestion" type="button" data-prompt="Give me three creative ideas for a weekend project.">Brainstorm a few ideas</button>
+                        <button class="suggestion" type="button" data-prompt="Write a friendly, short thank-you note.">Write a short message</button>
+                    </div>
+                </section>
+            </aside>
+        </div>
+        <p class="footer-note">AI responses can be imperfect. Check important information with a trusted source.</p>
+    </main>
+    <script>
+        document.querySelectorAll("[data-prompt]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const prompt = document.getElementById("prompt");
+                prompt.value = button.dataset.prompt;
+                prompt.focus();
+            });
+        });
+    </script>
+</body>
+</html>
